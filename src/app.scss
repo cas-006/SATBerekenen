@@ -1,4 +1,5 @@
 @use './styles/themes';
+@use './styles/background-images';
 
 * {
   margin: 0;
@@ -20,7 +21,7 @@ input[type="number"] {
 }
 
 #app {
-  background-image: url("/background-images/beach.png");
+  background-image: var(--app-background);
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

@@ -12,13 +12,21 @@
     }
 
     let theme = $state(
-        document.documentElement.dataset.theme || 'light'
+        document.documentElement.dataset.theme || 'dark'
     );
 
     function setTheme(value: string) {
         theme = value;
         document.documentElement.dataset.theme = value;
-        localStorage.setItem('theme', value);
+    }
+
+    let background = $state(
+      document.documentElement.dataset.background || 'forest'
+    );
+
+    function setBackground(value: string) {
+        background = value;
+        document.documentElement.dataset.background = value;
     }
 </script>
 
@@ -57,6 +65,30 @@
               />
               Dark
           </label>
+      </div>
+
+      <div>
+        <label>
+            <input
+                type="radio"
+                name="background"
+                value="beach"
+                checked={background === 'beach'}
+                onchange={() => setBackground('beach')}
+            />
+            Strand
+        </label>
+
+        <label>
+            <input
+                type="radio"
+                name="background"
+                value="forest"
+                checked={background === 'forest'}
+                onchange={() => setBackground('forest')}
+            />
+            Bos
+        </label>
       </div>
     </div>
 </dialog>

@@ -1,0 +1,8 @@
+:root {
+    --app-background: url("/background-images/forest.png");
+
+}
+
+[data-background="beach"] {
+    --app-background: url("/background-images/beach.png");
+}
