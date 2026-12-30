@@ -10,6 +10,16 @@
     function closeSettings() {
         settingsDialog.close();
     }
+
+    let theme = $state(
+        document.documentElement.dataset.theme || 'light'
+    );
+
+    function setTheme(value: string) {
+        theme = value;
+        document.documentElement.dataset.theme = value;
+        localStorage.setItem('theme', value);
+    }
 </script>
 
 <button class="settings-button" aria-label="Instellingen" onclick={openSettings}>
@@ -25,6 +35,28 @@
     </div>
 
     <div class="settings-content">
-        <p>Hier komen je instellingen.</p>
+        <div class="theme-selector">
+          <label>
+              <input
+                  type="radio"
+                  name="theme"
+                  value="light"
+                  checked={theme === 'light'}
+                  onchange={() => setTheme('light')}
+              />
+              Light
+          </label>
+
+          <label>
+              <input
+                  type="radio"
+                  name="theme"
+                  value="dark"
+                  checked={theme === 'dark'}
+                  onchange={() => setTheme('dark')}
+              />
+              Dark
+          </label>
+      </div>
     </div>
 </dialog>
