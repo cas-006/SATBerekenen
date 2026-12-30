@@ -3,9 +3,9 @@
   import DistanceInput from "./lib/input-fields/DistanceInput.svelte";
   import TimeInput from "./lib/input-fields/TimeInput.svelte";
   import { Option } from "./options";
+  import Settings from "./lib/Settings.svelte";
 
-
-  let selected = Option.TIME;
+  let selected = $state(Option.TIME);
   const options = Object.values(Option);
 
 </script>
@@ -44,5 +44,7 @@
       <TimeInput />
     {/if}
   </div>
+
+  <Settings />
 </div>
 
