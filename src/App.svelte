@@ -4,9 +4,19 @@
   import TimeInput from "./lib/input-fields/TimeInput.svelte";
   import { Option } from "./options";
   import Settings from "./lib/Settings.svelte";
+  import { tick } from "svelte";
 
   let selected = $state(Option.TIME);
   const options = Object.values(Option);
+
+  async function selectOption(option: Option) {
+    if (selected === option) return;
+    
+    
+    document.startViewTransition(async () => {
+      selected = option;
+    });
+  }
 
 </script>
 
@@ -15,7 +25,7 @@
     {#each options as option}
       <button
         class={`selection-button ${selected === option ? 'selected' : ''}`}
-        onclick={() => selected = option}
+        onclick={() => selectOption(option)}
       >
         {option}
       </button>
