@@ -1,35 +1,48 @@
-<script>
+<script lang="ts">
+  import SpeedInput from "./lib/input-fields/SpeedInput.svelte";
+  import DistanceInput from "./lib/input-fields/DistanceInput.svelte";
+  import TimeInput from "./lib/input-fields/TimeInput.svelte";
+  import { Option } from "./options";
 
-  import Counter from './lib/Counter.svelte'
+
+  let selected = Option.TIME;
+  const options = Object.values(Option);
+
 </script>
 
 <div class="transparent">
   <div class="selector">
-    <button class="selection-button">Snelheid</button>
-    <button class="selection-button">Afstand</button>
-    <button class="selection-button">Tijd</button>
+    {#each options as option}
+      <button
+        class={`selection-button ${selected === option ? 'selected' : ''}`}
+        onclick={() => selected = option}
+      >
+        {option}
+      </button>
+    {/each}
   </div>
+  
 
   <div class="calculation-menu">
-    <div class="input-field">
-      <span class="type-label">Snelheid</span>
-      <span class="unit-label">km/u</span>
-      <input type="number" value="12">
-    </div>
-
-    <div class="input-field">
-      <span class="type-label">Afstand</span>
-      <span class="unit-label">km</span>
-      <input type="number" value="6">
-    </div>
+    {#each options.filter(option => option !== selected) as option}
+      {#if option === Option.SPEED}
+        <SpeedInput />
+      {:else if option === Option.DISTANCE}
+        <DistanceInput />
+      {:else if option === Option.TIME}
+        <TimeInput />
+      {/if}
+    {/each}
 
     <hr />
 
-    <div class="input-field">
-      <span class="type-label">Tijd</span>
-      <span class="unit-label">uur:min:sec</span>
-      <input type="number" value="30">
-    </div>
+    {#if selected === Option.SPEED}
+      <SpeedInput />
+    {:else if selected === Option.DISTANCE}
+      <DistanceInput />
+    {:else if selected === Option.TIME}
+      <TimeInput />
+    {/if}
   </div>
 </div>
 
